@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Bartu ♥ Ceren</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(180deg,#1a0022,#000);
+  overflow:hidden;
+  font-family:Georgia,serif;
+}
+
+/* 🌸 ÇİÇEK */
+.lily{
+  position:absolute;
+  width:120px;
+  opacity:0;
+  animation:wind 6s ease-in-out infinite;
+  filter:drop-shadow(0 0 14px rgba(255,255,255,1));
+  transition:opacity 1.2s;
+}
+
+.lily.on{
+  opacity:.95;
+}
+
+@keyframes wind{
+  0%{transform:rotate(-4deg) translateY(0);}
+  50%{transform:rotate(4deg) translateY(10px);}
+  100%{transform:rotate(-4deg) translateY(0);}
+}
+
+/* 📖 DEFTER */
+.book{
+  width:420px;
+  height:560px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  perspective:2000px;
+  z-index:10;
+}
+
+.cover{
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#ff4081,#651fff);
+  border-radius:16px;
+  position:absolute;
+  transform-origin:left;
+  transition:1.2s;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:34px;
+  letter-spacing:2px;
+  text-shadow:0 0 10px rgba(255,255,255,.6);
+}
+
+.book.open .cover{
+  transform:rotateY(-160deg);
+}
+
+.pages{
+  width:100%;
+  height:100%;
+  background:#fff;
+  border-radius:16px;
+  padding:16px;
+  box-sizing:border-box;
+  cursor:pointer;
+}
+
+.page{display:none;}
+.page.active{display:block;}
+
+.note{
+  font-size:18px;
+  margin-bottom:12px;
+  color:#333;
+}
+
+.page img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:12px;
+  box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+/* DIŞ FOTO */
+.side{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:140px;
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+  z-index:5;
+}
+.left{left:30px;}
+.right{right:30px;}
+
+audio{display:none;}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 ÇİÇEKLER -->
+<script>
+const lilies=[];
+
+for(let i=0;i<8;i++){
+  const lily=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  lily.setAttribute("viewBox","0 0 200 200");
+  lily.classList.add("lily");
+  lily.style.left=Math.random()*window.innerWidth+"px";
+  lily.style.top=Math.random()*window.innerHeight+"px";
+
+  lily.innerHTML=`
+    <g>
+      <ellipse cx="100" cy="60" rx="26" ry="58" fill="#ff79c6" transform="rotate(0 100 100)"/>
+      <ellipse cx="100" cy="60" rx="26" ry="58" fill="#bd93f9" transform="rotate(60 100 100)"/>
+      <ellipse cx="100" cy="60" rx="26" ry="58" fill="#50fa7b" transform="rotate(120 100 100)"/>
+      <ellipse cx="100" cy="60" rx="26" ry="58" fill="#ffb86c" transform="rotate(180 100 100)"/>
+      <ellipse cx="100" cy="60" rx="26" ry="58" fill="#8be9fd" transform="rotate(240 100 100)"/>
+      <ellipse cx="100" cy="60" rx="26" ry="58" fill="#f1fa8c" transform="rotate(300 100 100)"/>
+      <circle cx="100" cy="100" r="10" fill="#ffd700"/>
+    </g>`;
+  document.body.appendChild(lily);
+  lilies.push(lily);
+}
+</script>
+
+<!-- 📖 DEFTER -->
+<div class="book" id="book">
+  <div class="cover" onclick="openBook()">Bartu ♥ Ceren</div>
+
+  <div class="pages" onclick="nextPage()">
+    <div class="page active">
+      <div class="note">
+        Sevgilim Seni çok seviyorum. Seninle olan bu güzel ama zorlu sevgililiğimizi
+        sana güzel ve tatlı bir defter yaparak kendimce ödüllendirmek istedim
+        umarım beğenirsin ♥♥♥
+      </div>
+      <img src="foto1.jpg">
+    </div>
+
+    <div class="page">
+      <div class="note">
+        Beraber ilk ama son olmayacak yılbaşımızı asla unutmayacağım
+        hayatımda ilk defa bir sevgilimle yılbaşı kutladım
+        ve sonu da sen olacaksın♥.
+      </div>
+      <img src="foto2.jpg">
+    </div>
+
+    <div class="page">
+      <div class="note">
+        Beraber her ne kadar kavga edip dövüşsek de
+        çok güzel zaman geçirmesini birbirimizi mutlu etmesini
+        ve önemlisi birbirimizi sevmeyi biliyoruz sevgilim
+        iyi ki varsın..
+      </div>
+      <img src="foto3.jpg">
+    </div>
+  </div>
+</div>
+
+<img src="foto4.jpg" class="side left">
+<img src="foto5.jpg" class="side right">
+
+<audio id="music" preload="auto">
+  <source src="ellerini-ruhumdan-cek.ogg" type="audio/ogg">
+</audio>
+
+<script>
+let i=0;
+const pages=document.querySelectorAll(".page");
+const book=document.getElementById("book");
+const music=document.getElementById("music");
+
+function flowersOn(){
+  lilies.forEach(l=>l.classList.add("on"));
+}
+function flowersOff(){
+  lilies.forEach(l=>l.classList.remove("on"));
+}
+
+function openBook(){
+  book.classList.add("open");
+  music.play().catch(()=>{});
+  flowersOn();
+}
+
+function nextPage(){
+  if(i < pages.length - 1){
+    pages[i].classList.remove("active");
+    i++;
+    pages[i].classList.add("active");
+  } else {
+    // 📕 SON → KAPAT + SÖNDÜR
+    flowersOff();
+    setTimeout(()=>{
+      book.classList.remove("open");
+      pages[i].classList.remove("active");
+      i = 0;
+      pages[0].classList.add("active");
+    }, 1000);
+  }
+}
+</script>
+
+</body>
+</html>
